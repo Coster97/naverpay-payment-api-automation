@@ -96,6 +96,7 @@ pm.collectionVariables.set("paymentId", response.body.paymentId);
 향후에는 테스트 코드의 유지보수성, 테스트 데이터 관리 효율성, 실행 안정성 및 테스트 커버리지를 개선하기 위해 다음 작업을 진행할 예정입니다.
 
 ### 1. 결제 유형별 코드 분리 (12/6~12/10)
+https://coster97.notion.site/API-42e875fc328e808ba2b7d1064e83cc5e
 
 현재 결제형 단건결제·자동결제, 인증형 단건결제·자동결제에 대한 API 요청, Pre-request Script, Test Script 및 변수 설정이 하나의 Collection JSON 파일에 구성되어 있어 코드의 가독성이 떨어지고 유지보수가 어려운 구조입니다.
 
@@ -107,6 +108,7 @@ pm.collectionVariables.set("paymentId", response.body.paymentId);
 이를 통해 코드의 가독성과 유지보수성을 높이고, 검증이 필요한 결제 유형을 선택적으로 실행할 수 있도록 개선할 예정입니다.
 
 ### 2. 테스트 데이터 관리 및 입력 방식 개선 (12/6~12/10)
+https://coster97.notion.site/API-42e875fc328e808ba2b7d1064e83cc5e
 
 현재 일부 API 호출에 필요한 paymentId, reserveId 등의 파라미터는 별도의 테스트 페이지 접근 및 인증 절차를 통해 수동으로 확보해야 합니다.
 
