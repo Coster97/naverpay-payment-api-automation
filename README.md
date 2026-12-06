@@ -95,7 +95,7 @@ pm.collectionVariables.set("paymentId", response.body.paymentId);
 
 향후에는 테스트 코드의 유지보수성, 테스트 데이터 관리 효율성, 실행 안정성 및 테스트 커버리지를 개선하기 위해 다음 작업을 진행할 예정입니다.
 
-### 1. 결제 유형별 코드 분리
+### 1. 결제 유형별 코드 분리 (12/6~12/10)
 
 현재 결제형 단건결제·자동결제, 인증형 단건결제·자동결제에 대한 API 요청, Pre-request Script, Test Script 및 변수 설정이 하나의 Collection JSON 파일에 구성되어 있어 코드의 가독성이 떨어지고 유지보수가 어려운 구조입니다.
 
@@ -106,7 +106,7 @@ pm.collectionVariables.set("paymentId", response.body.paymentId);
 
 이를 통해 코드의 가독성과 유지보수성을 높이고, 검증이 필요한 결제 유형을 선택적으로 실행할 수 있도록 개선할 예정입니다.
 
-### 2. 테스트 데이터 관리 및 입력 방식 개선
+### 2. 테스트 데이터 관리 및 입력 방식 개선 (12/6~12/10)
 
 현재 일부 API 호출에 필요한 paymentId, reserveId 등의 파라미터는 별도의 테스트 페이지 접근 및 인증 절차를 통해 수동으로 확보해야 합니다.
 
@@ -119,7 +119,7 @@ pm.collectionVariables.set("paymentId", response.body.paymentId);
 
 기존의 인증 및 데이터 확보 절차는 유지하되, Collection JSON을 직접 수정하지 않고 필요한 파라미터를 한곳에서 관리할 수 있도록 개선할 예정입니다.
 
-### 3. 폴링 기반 비동기 데이터 검증
+### 3. 폴링 기반 비동기 데이터 검증 (12/11~12/15)
 
 현재 일부 조회 API에서는 서버의 데이터 반영 시간을 고려하여 setTimeout을 활용한 고정 대기 방식을 사용하고 있습니다.
 
@@ -134,7 +134,7 @@ pm.collectionVariables.set("paymentId", response.body.paymentId);
 
 이를 통해 불필요한 대기 시간을 줄이고, 서버의 데이터 반영 시간에 유연하게 대응하여 테스트 수행 효율과 실행 안정성을 높일 예정입니다.
 
-### 4. GitHub Actions 기반 CI 연동
+### 4. GitHub Actions 기반 CI 연동 (12/16~12/20)
 
 현재 Newman을 활용하여 CLI 환경에서 API 테스트를 일괄 실행하고 있으나, 테스트를 수행하기 위해 사용자가 직접 실행 명령어를 입력해야 합니다.
 
@@ -147,7 +147,7 @@ pm.collectionVariables.set("paymentId", response.body.paymentId);
 - 테스트 실행 로그 및 결과 확인
 
 일부 API 호출에 필요한 파라미터는 별도의 테스트 페이지 접근 및 인증 절차를 통해 수동으로 확보해야 하므로, 해당 작업에서는 전체 API 테스트의 성공 여부보다는 Pull Request를 트리거로 하는 테스트 자동 실행 구조의 구축 및 검증에 중점을 둘 예정입니다.
-
+ 
 ### 5. 실패 시나리오 및 예외 응답 검증 확대
 
 현재 프로젝트는 정상적인 결제 흐름을 기반으로 API 간 데이터 연계 및 응답 데이터의 정합성을 검증하고 있습니다.
